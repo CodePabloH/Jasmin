@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Horas de estudo, matérias e provas.">
+<title>Estudos · Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="app" data-page="estudos">
+<div class="scene scene-app" aria-hidden="true"></div>
+<div class="shell">
+  <main class="main">
+    <div class="main-in" id="main-in">
+<div class="page-head"><div><h1>Estudos</h1><p>Foco semanal, progresso por matéria e o que vence primeiro.</p></div></div>
+<div class="grid-12">
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Horas de estudo na semana</span><span class="tnum" id="study-total"></span></h2>
+    <div id="study-chart"></div>
+    <div class="chart-note"><span><i class="sw"></i>Meta diária de 2 h</span></div>
+    <div class="prog" style="margin-top:14px"><span>Meta da semana</span><div class="bar-track"><div class="bar-fill" id="week-bar" style="width:0"></div></div><strong class="tnum" id="week-pct">0%</strong></div>
+  </section>
+  <section class="pn span-5">
+    <h2 class="pn-t"><span class="l">Registrar estudo de hoje</span></h2>
+    <form class="form" id="log-form" novalidate>
+      <label class="f" for="st-sub">Matéria<select id="st-sub"></select></label>
+      <label class="f" for="st-min">Minutos estudados<input id="st-min" type="number" min="5" max="600" step="5" value="30" inputmode="numeric"></label>
+      <button class="btn btn-primary btn-sm" type="submit" style="justify-self:start">Registrar</button>
+      <p class="msg" id="log-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l">Matérias</span></h2>
+    <div id="subjects"></div>
+    <form class="form sep-form" id="sub-form" novalidate>
+      <div class="row2">
+        <label class="f" for="sub-nome">Nova matéria<input id="sub-nome" type="text" maxlength="40" placeholder="Ex.: Física" autocomplete="off"></label>
+        <label class="f" for="sub-total">Total de aulas<input id="sub-total" type="number" min="1" max="500" value="20" inputmode="numeric"></label>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="submit" style="justify-self:start">Adicionar matéria</button>
+      <p class="msg" id="sub-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="pn span-5">
+    <h2 class="pn-t"><span class="l">Provas e entregas</span></h2>
+    <ul class="due" id="due-list"></ul>
+    <p class="insight" id="due-insight"></p>
+    <form class="form sep-form" id="due-form" novalidate>
+      <label class="f" for="due-nome">Nova prova ou entrega<input id="due-nome" type="text" maxlength="40" placeholder="Ex.: Prova de Física" autocomplete="off"></label>
+      <div class="row2">
+        <label class="f" for="due-sub">Matéria<select id="due-sub"></select></label>
+        <label class="f" for="due-date">Data<input id="due-date" type="date"></label>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="submit" style="justify-self:start">Adicionar</button>
+      <p class="msg" id="due-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+    </div>
+  </main>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/estudos.js"></script>
+</body>
+</html>

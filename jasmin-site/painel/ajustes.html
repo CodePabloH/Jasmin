@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Perfil, renda, horários e dados.">
+<title>Ajustes · Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="app" data-page="ajustes">
+<div class="scene scene-app" aria-hidden="true"></div>
+<div class="shell">
+  <main class="main">
+    <div class="main-in" id="main-in">
+<div class="page-head"><div><h1>Ajustes</h1><p>Faça o Jasmin do seu jeito: seu nome, seus horários e sua renda.</p></div></div>
+<div class="grid-12">
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l">Você</span></h2>
+    <form class="form" id="set-form" novalidate>
+      <div class="set-grid">
+        <label class="f" for="a-nome">Nome<input id="a-nome" type="text" maxlength="30" placeholder="Como quer ser chamado" autocomplete="given-name"></label>
+        <label class="f" for="a-renda">Renda mensal (R$)<input id="a-renda" type="text" inputmode="decimal" placeholder="6.800,00" autocomplete="off"></label>
+        <label class="f" for="a-acordar">Você acorda às<input id="a-acordar" type="time" value="06:30"></label>
+        <label class="f" for="a-dormir">Você dorme às<input id="a-dormir" type="time" value="23:00"></label>
+        <label class="f full" for="a-sobre">Sobre você<textarea id="a-sobre" maxlength="200" placeholder="Ex.: Estudante de engenharia, pessoa matinal em treinamento."></textarea></label>
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit" style="justify-self:start">Salvar ajustes</button>
+      <p class="msg" id="set-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="pn span-5 why">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Por que os horários importam</span></h2>
+    <p>Seus horários de acordar e dormir definem a barra de progresso do dia na página Hoje: quanto do seu dia acordado já passou e quanto falta.</p>
+    <p>Seu dia acordado tem <strong id="awake" class="tnum"></strong>.</p>
+    <p>A renda alimenta o saldo do mês na página Finanças, e o nome aparece na saudação de todas as páginas.</p>
+  </section>
+  <section class="pn span-12">
+    <h2 class="pn-t"><span class="l">Seus dados</span></h2>
+    <div class="danger-row">
+      <p>Tudo fica salvo só neste navegador. Apagar remove agenda, hábitos, metas, estudos, gastos e ajustes, e volta aos dados de exemplo.</p>
+      <div class="danger-btns">
+        <button class="btn btn-danger btn-sm" type="button" id="wipe-ask">Apagar todos os dados</button>
+        <button class="btn btn-danger btn-sm" type="button" id="wipe-yes" hidden>Sim, apagar tudo</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="wipe-no" hidden>Cancelar</button>
+      </div>
+    </div>
+  </section>
+</div>
+    </div>
+  </main>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/ajustes.js"></script>
+</body>
+</html>

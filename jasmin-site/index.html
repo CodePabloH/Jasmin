@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Jasmin: agenda inteligente, estudos, finanças e hábitos em um painel calmo e rápido. Foque, organize, conquiste.">
+<title>Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+<div class="scene" aria-hidden="true"></div>
+<div class="page">
+  <header class="top">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#topo" aria-label="Jasmin, início">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#flower"/></svg>
+          <span class="wordmark">JASMIN</span>
+        </a>
+        <nav class="nav-links" aria-label="Principal">
+          <a href="#previa">Prévia</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a class="btn btn-primary btn-sm" href="painel/hoje.html">Abrir painel</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Agenda · Estudos · Finanças</p>
+            <h1 class="display"><span>Foque.</span><span>Organize.</span><span class="em">Conquiste.</span></h1>
+            <p class="lead">Jasmin reúne agenda inteligente, estudos, finanças e hábitos em um painel calmo e rápido. Cada hora ganha um propósito e cada real, um destino.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="painel/hoje.html">Abrir o painel</a>
+              <a class="btn btn-ghost" href="#recursos">Ver recursos</a>
+            </div>
+          </div>
+          <div class="hero-mark">
+            <svg viewBox="0 0 200 200" role="img" aria-label="Flor de jasmim, símbolo do Jasmin">
+              <g><use class="bl" style="--i:0" href="#petal"/></g>
+              <g transform="rotate(72 100 100)"><use class="bl" style="--i:1" href="#petal"/></g>
+              <g transform="rotate(144 100 100)"><use class="bl" style="--i:2" href="#petal"/></g>
+              <g transform="rotate(216 100 100)"><use class="bl" style="--i:3" href="#petal"/></g>
+              <g transform="rotate(288 100 100)"><use class="bl" style="--i:4" href="#petal"/></g>
+              <g class="fl-ring"><circle cx="100" cy="100" r="15" fill="none" stroke="#E9D49A" stroke-opacity=".25" stroke-width="5"/><circle cx="100" cy="100" r="11" fill="#07110E" stroke="#E9D49A" stroke-width="3.2"/></g>
+            </svg>
+            <div class="tagline">Foque · Organize · Conquiste</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="previa">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Prévia</p>
+          <h2 class="title">Seu dia num relance</h2>
+          <p>Metas, agenda, finanças e hábitos lado a lado. No painel, cada cartão leva para uma página completa.</p>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><span>Boa tarde <span style="opacity:.5">›</span> <b>Hoje</b></span><span class="pill">Exemplo ilustrativo</span></div>
+          <div class="mock-grid">
+            <div class="mp">
+              <h3>Metas do dia</h3>
+              <div class="row on"><i class="bx on"></i><span>Planejar o dia</span></div>
+              <div class="row"><i class="bx"></i><span>Treino</span></div>
+              <div class="row on"><i class="bx on"></i><span>Blocos de foco</span></div>
+              <div class="bar-track" style="margin-top:12px"><div class="bar-fill" style="width:65%"></div></div>
+            </div>
+            <div class="mp" style="--c:#10B981">
+              <h3>Agenda</h3>
+              <div class="row"><span class="time">08:00</span><span class="bl" style="--c:#10B981">Foco profundo</span></div>
+              <div class="row"><span class="time">12:00</span><span class="bl" style="--c:#F2A47C">Almoço e caminhada</span></div>
+              <div class="row"><span class="time">14:00</span><span class="bl" style="--c:#8CC4E8">Estudo: Cálculo II</span></div>
+            </div>
+            <div class="mp">
+              <h3>Finanças</h3>
+              <div class="big">R$ 3.035</div>
+              <div class="faint small">saldo do mês</div>
+              <div class="bars"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:78%"></i><i class="t" style="height:88%"></i></div>
+            </div>
+            <div class="mp">
+              <h3>Hábitos</h3>
+              <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+              <div class="dots" style="margin-top:8px"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+              <div class="faint small" style="margin-top:12px">Sequência de 6 dias</div>
+            </div>
+          </div>
+          <div class="mock-cta"><a class="btn btn-primary btn-sm" href="painel/hoje.html">Abrir o painel completo</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="recursos">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Recursos</p>
+          <h2 class="title">Seis páginas que conversam entre si</h2>
+          <p>Cada recurso tem sua página no painel. O que você faz em uma aparece nas outras.</p>
+        </div>
+        <div class="feats">
+          <a class="feat" href="painel/agenda.html"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></div><h3>Agenda inteligente</h3><p>Planeje qualquer dia, receba aviso de conflito entre blocos e uma sugestão para o horário de maior energia.</p><span class="go">Abrir a agenda ›</span></a>
+          <a class="feat" href="painel/estudos.html"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3>Estudos</h3><p>Registre horas, acompanhe cada matéria e veja quantas aulas por dia cabem antes da próxima prova.</p><span class="go">Abrir estudos ›</span></a>
+          <a class="feat" href="painel/financas.html"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg></div><h3>Finanças</h3><p>Lance gastos, acompanhe o orçamento por categoria e veja como o mês deve fechar no ritmo atual.</p><span class="go">Abrir finanças ›</span></a>
+          <a class="feat" href="painel/habitos.html"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></div><h3>Tarefas diárias</h3><p>Metas do dia com contadores e uma barra de progresso. Registrar um gasto, por exemplo, cumpre a meta de registro.</p><span class="go">Gerenciar metas ›</span></a>
+          <a class="feat" href="painel/habitos.html"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Hábitos e metas</h3><p>Sete dias à vista, sequência de cada hábito e um mapa de constância das últimas quatro semanas.</p><span class="go">Abrir hábitos ›</span></a>
+          <a class="feat" href="painel/hoje.html"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg></div><h3>Foco e produtividade</h3><p>Cronômetro Pomodoro ligado às suas metas: cada sessão de foco concluída conta no seu dia.</p><span class="go">Iniciar um foco ›</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="como-funciona">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="title">Três passos, todo dia</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><h3>Planeje</h3><p>Monte a agenda do dia em blocos de tempo e defina suas metas e hábitos.</p></div>
+          <div class="step"><div class="n">2</div><h3>Execute</h3><p>Use o cronômetro de foco, marque metas e hábitos e registre gastos e horas de estudo.</p></div>
+          <div class="step"><div class="n">3</div><h3>Acompanhe</h3><p>Veja o progresso do dia, a constância dos hábitos, o orçamento do mês e as provas que vêm aí.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="final">
+          <div>
+            <h2>Comece pelo painel de hoje</h2>
+            <p>Sem cadastro. Os dados ficam no seu navegador.</p>
+          </div>
+          <a class="btn btn-primary" href="painel/hoje.html">Abrir o painel</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <a class="brand" href="#topo" aria-label="Jasmin, voltar ao topo"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#flower"/></svg><span class="wordmark">JASMIN</span></a>
+        <p>Os números do painel são exemplos e ficam só no seu navegador. Foque · Organize · Conquiste. © <span id="year">2026</span></p>
+      </div>
+    </div>
+  </footer>
+</div>
+<script src="js/core.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

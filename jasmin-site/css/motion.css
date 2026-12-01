@@ -1,0 +1,98 @@
+/* Jasmin · movimento: entradas, gráficos, contadores e transições entre páginas.
+   Tudo termina em estado visível e é desligado para quem pede menos movimento no sistema. */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadedown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bloom{from{opacity:0;transform:scale(.04) rotate(-28deg)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(2.5deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 26px rgba(16,185,129,.42))}50%{filter:drop-shadow(0 0 48px rgba(110,242,184,.72))}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(110,242,184,.6)}100%{box-shadow:0 0 0 10px rgba(110,242,184,0)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes barup{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dotin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@keyframes blkin{from{opacity:0;transform:translateX(-14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cellin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(-1.2%,-1%,0)}}
+
+/* Transição suave entre páginas (navegadores que suportam) */
+@view-transition{navigation:auto}
+.scene{view-transition-name:scene}
+.rail{view-transition-name:rail}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+
+/* Botões e interações */
+.btn{transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s}
+.btn:hover:not([disabled]){transform:translateY(-1px)}
+.btn-primary:hover:not([disabled]){box-shadow:0 8px 24px rgba(16,185,129,.35)}
+.btn:active:not([disabled]){transform:translateY(0) scale(.98)}
+.mini,.x,.chip,.dot,.meta-main{transition:background .2s,border-color .2s,color .2s,transform .15s}
+.mini:active,.dot:active{transform:scale(.9)}
+.pop{animation:pop .38s cubic-bezier(.2,.9,.3,1.4)}
+.swap{animation:swap .45s cubic-bezier(.2,.7,.2,1)}
+.bar-fill{transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) .2s both}
+
+/* ---------- Página inicial ---------- */
+.nav{animation:fadedown .7s cubic-bezier(.2,.7,.2,1) both;transition:background .3s,box-shadow .3s}
+.top.scrolled .nav{background:rgba(7,17,14,.84);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero .eyebrow,.hero h1 span,.hero p.lead,.hero .cta-row{animation:rise .85s cubic-bezier(.2,.7,.2,1) both}
+.hero .eyebrow{animation-delay:.05s}
+.hero h1 span:nth-child(1){animation-delay:.15s}
+.hero h1 span:nth-child(2){animation-delay:.27s}
+.hero h1 span:nth-child(3){animation-delay:.39s}
+.hero p.lead{animation-delay:.55s}
+.hero .cta-row{animation-delay:.7s}
+.hero-mark svg{animation:float 8s ease-in-out 1.9s infinite,glow 5s ease-in-out 1.9s infinite}
+.hero-mark .bl{transform-origin:100px 100px;animation:bloom 1.15s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(.25s + var(--i,0)*.13s)}
+.hero-mark .fl-ring{transform-origin:100px 100px;animation:pop .7s cubic-bezier(.2,.9,.3,1.4) 1s both}
+.tagline{animation:fadein 1s ease 1.5s both}
+@media (hover:hover) and (min-width:900px){
+  .scene:not(.scene-app){animation:drift 60s ease-in-out infinite alternate}
+}
+.feat .ic{transition:transform .25s,box-shadow .25s,background .25s}
+.feat:hover .ic{transform:translateY(-3px);box-shadow:0 8px 20px rgba(16,185,129,.25);background:rgba(16,185,129,.2)}
+.feat .go{transition:transform .2s}
+.feat:hover .go{transform:translateX(4px)}
+.step{transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-3px);border-color:var(--line)}
+
+/* Revelar ao rolar (a classe js-reveal só existe quando o navegador suporta e o movimento está liberado) */
+html.js-reveal .rv{opacity:0;transform:translateY(24px)}
+html.js-reveal .rv.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+html.js-reveal .mock .bars i{transform:scaleY(0);transform-origin:bottom}
+html.js-reveal .mock.in .bars i{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.5s + var(--k,0)*80ms)}
+html.js-reveal .mock .dots i{opacity:0;transform:scale(.3)}
+html.js-reveal .mock.in .dots i{opacity:1;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.4);transition-delay:calc(.4s + var(--k,0)*45ms)}
+.mock .bar-fill{animation:none;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+html.js-reveal .mock .bar-fill{width:0!important}
+html.js-reveal .mock.in .bar-fill{width:65%!important;transition-delay:.5s}
+
+/* ---------- Painel ---------- */
+.appbar,.page-head{animation:fadein .5s ease both}
+.pn{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0)*60ms);transition:border-color .25s}
+.pn:hover{border-color:var(--line)}
+.tab svg{transition:transform .25s}
+.tab:hover svg{transform:translateY(-2px)}
+.tab[aria-current="page"] svg{animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+.ring.running{animation:breathe 2.4s ease-in-out infinite}
+.ring.running .ring-prog{filter:drop-shadow(0 0 6px rgba(110,242,184,.75))}
+.blk.enter{animation:blkin .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.nowline::before{animation:ping 2s ease-out infinite}
+.heat span.a{animation:cellin .45s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(.25s + var(--i,0)*18ms)}
+.cal-d.is-today b{animation:ping 2.4s ease-out 1s 2}
+
+/* Gráficos */
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation:barup .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms + .1s)}
+.val{animation:fadein .5s ease both;animation-delay:calc(var(--i,0)*70ms + .6s)}
+.line{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.5s cubic-bezier(.4,.1,.2,1) .1s both}
+.area{animation:fadein 1.2s ease .4s both}
+.pt{transform-box:fill-box;transform-origin:center;animation:dotin .5s cubic-bezier(.2,.9,.3,1.4) 1.5s both}
+.pt-l{animation:fadein .5s ease 1.55s both}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

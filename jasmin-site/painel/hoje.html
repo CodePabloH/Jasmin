@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Seu painel do dia: o que vem agora, o que falta e como você está indo.">
+<title>Hoje · Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="app" data-page="hoje">
+<div class="scene scene-app" aria-hidden="true"></div>
+<div class="shell">
+  <main class="main">
+    <div class="main-in" id="main-in">
+<div class="page-head"><div><h1>Hoje</h1><p>Seu dia num painel só: o que vem agora, o que falta e como você está indo.</p></div></div>
+<div class="grid-12">
+  <section class="pn span-5">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg>Agora</span></h2>
+    <div class="clock" id="clock" aria-label="Hora atual">--:--</div>
+    <p class="muted" id="date-long" style="margin:10px 0 16px"></p>
+    <div class="prog"><span>Dia acordado</span><div class="bar-track"><div class="bar-fill" id="day-bar" style="width:0"></div></div><strong class="tnum" id="day-pct">0%</strong></div>
+    <p class="faint small" id="day-note" style="margin:8px 0 0"></p>
+  </section>
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Seu dia</span></h2>
+    <p class="greet-line" id="greet2">Bom dia</p>
+    <p class="muted" id="next-up" style="margin:0 0 12px"></p>
+    <a class="link-btn" href="agenda.html">Abrir a agenda ›</a>
+  </section>
+  <section class="pn span-12">
+    <h2 class="pn-t"><span class="l">Pensamento do dia</span></h2>
+    <p class="quote" id="quote-text"></p>
+    <button class="link-btn" type="button" id="quote-btn">Outro pensamento</button>
+  </section>
+
+  <section class="pn span-4">
+    <h2 class="pn-t"><span class="cal-title" id="cal-title"></span><span class="cal-nav"><button class="mini" type="button" id="cal-prev" aria-label="Mês anterior">‹</button><button class="mini" type="button" id="cal-next" aria-label="Próximo mês">›</button></span></h2>
+    <div class="cal" id="cal-grid"></div>
+    <p class="cal-foot">Pontos mostram blocos da agenda e provas. Toque num dia para abrir a agenda dele.</p>
+  </section>
+  <section class="pn span-4">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Metas do dia</span></h2>
+    <ul class="metas" id="metas"></ul>
+    <div class="prog"><span>Progresso</span><div class="bar-track"><div class="bar-fill" id="meta-bar" style="width:0"></div></div><strong class="tnum" id="meta-pct">0%</strong></div>
+    <a class="link-btn foot-link" href="habitos.html">Gerenciar metas ›</a>
+  </section>
+  <section class="pn span-4">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg>Sessão de foco</span></h2>
+    <div class="timer">
+      <div class="ring">
+        <svg viewBox="0 0 160 160" aria-hidden="true"><circle class="ring-track" cx="80" cy="80" r="70"/><circle class="ring-prog" id="t-ring" cx="80" cy="80" r="70" transform="rotate(-90 80 80)"/></svg>
+        <div class="ring-in"><div id="t-time">25:00</div><div id="t-label">Foco</div></div>
+      </div>
+      <div class="t-btns">
+        <button class="btn btn-primary btn-sm" type="button" id="t-toggle">Iniciar</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="t-reset">Reiniciar</button>
+      </div>
+      <div class="chips" role="group" aria-label="Tipo de sessão">
+        <button class="chip" type="button" data-mode="pomodoro" aria-pressed="true">Pomodoro</button>
+        <button class="chip" type="button" data-mode="curta" aria-pressed="false">Pausa curta</button>
+        <button class="chip" type="button" data-mode="longa" aria-pressed="false">Pausa longa</button>
+      </div>
+      <div class="sr-status" id="t-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="pn span-4">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Hábitos de hoje</span><span class="tnum" id="h-count"></span></h2>
+    <ul class="metas habits" id="h-list"></ul>
+    <a class="link-btn foot-link" href="habitos.html">Ver sequências e constância ›</a>
+  </section>
+  <section class="pn span-4">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Estudos</span></h2>
+    <div id="st-mini"></div>
+    <a class="link-btn foot-link" href="estudos.html">Abrir estudos ›</a>
+  </section>
+  <section class="pn span-4">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Finanças</span></h2>
+    <div id="fin-mini"></div>
+    <a class="link-btn foot-link" href="financas.html">Abrir finanças ›</a>
+  </section>
+</div>
+    </div>
+  </main>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/hoje.js"></script>
+</body>
+</html>

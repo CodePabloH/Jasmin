@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Hábitos, metas do dia e constância.">
+<title>Hábitos · Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="app" data-page="habitos">
+<div class="scene scene-app" aria-hidden="true"></div>
+<div class="shell">
+  <main class="main">
+    <div class="main-in" id="main-in">
+<div class="page-head"><div><h1>Hábitos e metas</h1><p>O que você repete todos os dias e o que quer cumprir hoje.</p></div></div>
+<div class="grid-12">
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Hábitos</span><span class="tnum" id="hab-count"></span></h2>
+    <div class="hab" id="habits"></div>
+    <form class="add-row" id="hab-form" novalidate>
+      <label class="f" for="f-hab" style="flex:1"><span style="position:absolute;left:-9999px">Novo hábito</span><input id="f-hab" type="text" maxlength="40" placeholder="Novo hábito, ex.: Alongar por 10 minutos" autocomplete="off"></label>
+      <button class="btn btn-primary btn-sm" type="submit">Adicionar</button>
+    </form>
+    <p class="msg" id="hab-msg" role="status" aria-live="polite" style="margin-top:8px"></p>
+  </section>
+  <section class="pn span-5">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Metas do dia</span></h2>
+    <ul class="metas" id="metas"></ul>
+    <div class="prog"><span>Progresso</span><div class="bar-track"><div class="bar-fill" id="meta-bar" style="width:0"></div></div><strong class="tnum" id="meta-pct">0%</strong></div>
+    <form class="form sep-form" id="meta-form" novalidate>
+      <div class="row2">
+        <label class="f" for="f-meta">Nova meta<input id="f-meta" type="text" maxlength="40" placeholder="Ex.: Beber 8 copos" autocomplete="off"></label>
+        <label class="f" for="f-alvo">Quantidade<input id="f-alvo" type="number" min="1" max="999" value="1" inputmode="numeric"></label>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="submit" style="justify-self:start">Adicionar meta</button>
+      <p class="msg" id="meta-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="pn span-12">
+    <h2 class="pn-t"><span class="l">Constância dos últimos 28 dias</span></h2>
+    <div class="heat-wrap">
+      <div class="heat" id="heat" role="group" aria-label="Constância dos hábitos por dia"></div>
+      <div class="heat-info">
+        <p id="heat-info"></p>
+        <div class="heat-leg">Menos <i></i><i style="background:rgba(16,185,129,.25)"></i><i style="background:rgba(16,185,129,.45)"></i><i style="background:rgba(16,185,129,.7)"></i><i style="background:var(--mint)"></i> Mais</div>
+      </div>
+    </div>
+  </section>
+</div>
+    </div>
+  </main>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/habitos.js"></script>
+</body>
+</html>

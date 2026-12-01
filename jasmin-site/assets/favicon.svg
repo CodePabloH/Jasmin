@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0B6B4C"/>
+      <stop offset=".5" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#6EF2B8"/>
+    </linearGradient>
+    <g id="petal">
+      <path d="M100 100C70 84 66 44 100 14C134 44 130 84 100 100Z" fill="url(#pg)" fill-opacity=".9" stroke="#A7FFD6" stroke-opacity=".5" stroke-width=".8"/>
+      <path d="M100 100C100 72 100 42 100 14C134 44 130 84 100 100Z" fill="#FFFFFF" fill-opacity=".1"/>
+      <path d="M100 94V40" stroke="#FFFFFF" stroke-opacity=".28" stroke-width=".8" fill="none"/>
+    </g>
+  </defs>
+  <use href="#petal"/>
+  <use href="#petal" transform="rotate(72 100 100)"/>
+  <use href="#petal" transform="rotate(144 100 100)"/>
+  <use href="#petal" transform="rotate(216 100 100)"/>
+  <use href="#petal" transform="rotate(288 100 100)"/>
+  <circle cx="100" cy="100" r="15" fill="none" stroke="#E9D49A" stroke-opacity=".25" stroke-width="5"/>
+  <circle cx="100" cy="100" r="11" fill="#07110E" stroke="#E9D49A" stroke-width="3.2"/>
+</svg>

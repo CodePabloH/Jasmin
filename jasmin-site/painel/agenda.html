@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Planeje cada dia em blocos de tempo.">
+<title>Agenda · Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="app" data-page="agenda">
+<div class="scene scene-app" aria-hidden="true"></div>
+<div class="shell">
+  <main class="main">
+    <div class="main-in" id="main-in">
+<div class="page-head"><div><h1>Agenda</h1><p>Dê um trabalho a cada hora e deixe algumas vazias de propósito.</p></div></div>
+<div class="ag">
+  <section class="pn">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Grade do dia</span><span class="tnum" id="ag-stats"></span></h2>
+    <div class="dnav">
+      <button class="mini" type="button" id="d-prev" aria-label="Dia anterior">‹</button>
+      <strong id="d-title"></strong>
+      <button class="mini" type="button" id="d-next" aria-label="Próximo dia">›</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="d-today">Hoje</button>
+    </div>
+    <div class="tgrid" id="grid"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <div class="stack">
+    <section class="pn sug">
+      <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>Sugestão inteligente</span></h2>
+      <div id="sug"></div>
+    </section>
+    <section class="pn">
+      <h2 class="pn-t"><span class="l">O dia em ordem</span></h2>
+      <ul class="daylist" id="daylist"></ul>
+    </section>
+    <section class="pn">
+      <h2 class="pn-t"><span class="l">Novo bloco</span></h2>
+      <form class="form" id="ag-form" novalidate>
+        <label class="f" for="f-nome">Nome<input id="f-nome" type="text" maxlength="40" placeholder="Ex.: Revisar anotações" autocomplete="off"></label>
+        <div class="row2">
+          <label class="f" for="f-inicio">Início<input id="f-inicio" type="time" value="11:00" min="06:00" max="21:00"></label>
+          <label class="f" for="f-dur">Duração
+            <select id="f-dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option></select>
+          </label>
+        </div>
+        <label class="f" for="f-cat">Categoria<select id="f-cat"></select></label>
+        <button class="btn btn-primary btn-sm" type="submit">Adicionar bloco</button>
+        <p class="msg" id="ag-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+</div>
+    </div>
+  </main>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/agenda.js"></script>
+</body>
+</html>

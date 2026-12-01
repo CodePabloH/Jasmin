@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Gastos, orçamento por categoria e meta de economia.">
+<title>Finanças · Jasmin</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;600&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/motion.css">
+</head>
+<body class="app" data-page="financas">
+<div class="scene scene-app" aria-hidden="true"></div>
+<div class="shell">
+  <main class="main">
+    <div class="main-in" id="main-in">
+<div class="page-head"><div><h1>Finanças</h1><p>Para onde vai o dinheiro do mês e se você está dentro do orçamento.</p></div></div>
+<div class="grid-12">
+  <section class="pn span-12"><div class="sum" id="fin-summary"></div></section>
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-wallet"/></svg>Gasto acumulado no mês</span></h2>
+    <div id="fin-chart"></div>
+    <div class="chart-note"><span><i class="sl"></i>Gasto real</span><span><i class="sw"></i>Ritmo do orçamento</span></div>
+    <p class="insight" id="fin-proj"></p>
+  </section>
+  <section class="pn span-5">
+    <h2 class="pn-t"><span class="l">Orçamento por categoria</span></h2>
+    <div id="cats"></div>
+  </section>
+  <section class="pn span-7">
+    <h2 class="pn-t"><span class="l">Lançamentos recentes</span></h2>
+    <ul class="tx" id="tx-list"></ul>
+    <form class="form sep-form" id="fin-form" novalidate>
+      <div class="form3">
+        <label class="f" for="f-desc">Descrição<input id="f-desc" type="text" maxlength="40" placeholder="Ex.: Padaria" autocomplete="off"></label>
+        <label class="f" for="f-val">Valor (R$)<input id="f-val" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+        <label class="f" for="f-cat2">Categoria<select id="f-cat2"></select></label>
+      </div>
+      <button class="btn btn-primary btn-sm" type="submit" style="justify-self:start">Adicionar gasto</button>
+      <p class="msg" id="fin-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="pn span-5">
+    <h2 class="pn-t"><span class="l"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg>Meta de economia</span></h2>
+    <div id="goal"></div>
+  </section>
+</div>
+    </div>
+  </main>
+</div>
+<script src="../js/core.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/financas.js"></script>
+</body>
+</html>
